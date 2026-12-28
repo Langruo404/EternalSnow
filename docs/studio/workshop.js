@@ -13,15 +13,7 @@
     ['松绿','#54c6ad',[1.65,.12,.67]], ['琥珀','#ffc461',[.04,.36,1.7]],
     ['石榴','#df5263',[.08,1.7,1.12]]
   ];
-  const initial = location.hash.slice(1);
-  const isModel = Object.hasOwn(library, initial);
-  // The README triptych opens on the same colourless cut under one spotlight.
-  const spectrum = initial==='spectrum';
-  let cut = spectrum ? 'tide' : isModel ? initial : initial==='rose' ? 'lantern' : 'five';
-  let shade = initial==='blue' ? 3 : initial==='rose' ? 1 : initial==='lantern' ? 5 : 0;
-  let mode = spectrum ? 2 : cut==='lantern' ? 1 : 4, tilt = cut==='lantern' ? [0,-4,0] : home.slice();
-  let wire = initial==='lantern', ground = spectrum || initial==='floor', probing = initial==='ray'||initial==='next';
-  let pose = turn(front,...tilt);
+  let cut, shade, mode, tilt, wire, ground, probing, pose;
   const mesh = () => library[cut].mesh;
   const color = () => colors[shade][2];
   const ui = {shapes:{},petals:{},colors:{},lights:{}};
@@ -135,7 +127,7 @@
   // The ray tab follows one central sample, even when the live view changes
   // resolution. The two starting columns straddle a change in the exit path.
   const base=[351,210], grid=512;
-  let shifted=initial==='next', pick=[base[0]+Number(shifted),base[1]], band=-1, origin=base.slice(), lastRay;
+  let shifted, pick, band, origin, lastRay;
   function resetPick(){pick=base.slice();origin=pick.slice();shifted=false}
   function ray([x,y]){
     return window.gemRay(mesh().hull,pose,(x+.5-grid/2)*2.12/grid,(grid/2-y-.5)*2.12/grid,color());
@@ -377,6 +369,26 @@
   viewer.onclose=()=>{viewer.querySelector('iframe').removeAttribute('srcdoc');dirty()};
   window.addEventListener('resize',()=>{sync();dirty()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)dirty()});
-  sync();
+  // A second README link in the same tab changes only the fragment.
+  // Reset the camera and sample together without reloading the letter form.
+  function openView(){
+    const view=location.hash.slice(1), spectrum=view==='spectrum';
+    if(view && !Object.hasOwn(library,view) &&
+       !['spectrum','floor','blue','rose','ray','next'].includes(view) && cut)return;
+    stop();
+    cut=spectrum?'tide':Object.hasOwn(library,view)?view:view==='rose'?'lantern':'five';
+    shade=view==='blue'?3:view==='rose'?1:view==='lantern'?5:0;
+    mode=spectrum?2:cut==='lantern'?1:4;
+    tilt=cut==='lantern'?[0,-4,0]:home.slice();
+    pose=turn(front,...tilt);
+    wire=fallback||view==='lantern';
+    ground=!fallback&&(spectrum||view==='floor');
+    probing=view==='ray'||view==='next';
+    resetPick();band=-1;
+    if(view==='next'){shifted=true;pick[0]++}
+    sync();dirty();
+  }
+  window.addEventListener('hashchange',openView);
+  openView();
   createGL($('stone'),fail).then(driver=>{renderer=driver;dirty()}).catch(e=>{console.error(e);fail()});
 })();
