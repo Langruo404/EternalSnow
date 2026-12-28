@@ -36,31 +36,31 @@
 
 ### 多种背景
 
-[![从侧面看永雪，蓝色的光落在宝石纸上](media/snow-paper.webp)](https://langruo404.github.io/EternalSnow/tide.html#paper)
+[![从侧面看永雪，蓝色的光落在宝石纸上](media/snow-paper.webp)](https://langruo404.github.io/EternalSnow/index.html#paper)
 
 预设包括以下几种常用的珠宝展示背景。
 
-[![同一角度和光照下的永雪，依次放在黑色丝绒、白色宝石纸、鸽灰麂皮绒、象牙色细纹皮、磨砂玻璃透光台和虚化鉴赏台上](media/snow-backgrounds.webp)](https://langruo404.github.io/EternalSnow/tide.html#surfaces)
+[![同一角度和光照下的永雪，依次放在黑色丝绒、白色宝石纸、鸽灰麂皮绒、象牙色细纹皮、磨砂玻璃透光台和虚化鉴赏台上](media/snow-backgrounds.webp)](https://langruo404.github.io/EternalSnow/index.html#surfaces)
 
 背景打光强度可单独调节。
 
-[![调亮白色宝石纸的背景补光](media/snow-fill.webp)](https://langruo404.github.io/EternalSnow/tide.html#fill)
+[![调亮白色宝石纸的背景补光](media/snow-fill.webp)](https://langruo404.github.io/EternalSnow/index.html#fill)
 
 ### 夹持和镶嵌效果
 
-[![珠宝镊子夹住永雪的腰棱](media/snow-tweezers.webp)](https://langruo404.github.io/EternalSnow/tide.html#tweezers)
+[![珠宝镊子夹住永雪的腰棱](media/snow-tweezers.webp)](https://langruo404.github.io/EternalSnow/index.html#tweezers)
 
-[![金色四爪镶座上的永雪](media/snow-mount.webp)](https://langruo404.github.io/EternalSnow/tide.html#prongs)
+[![金色四爪镶座上的永雪](media/snow-mount.webp)](https://langruo404.github.io/EternalSnow/index.html#prongs)
 
 ### 专业级珠宝布光 · 六灯 / 八灯
 
-[![八灯布光，可以调节方位、角宽、灯强和环境光](media/snow-lights.webp)](https://langruo404.github.io/EternalSnow/tide.html#lights)
+[![八灯布光，可以调节方位、角宽、灯强和环境光](media/snow-lights.webp)](https://langruo404.github.io/EternalSnow/index.html#lights)
 
 ### 帧率调节和自动测速
 
-[![帧率上限与测速](media/snow-fps.webp)](https://langruo404.github.io/EternalSnow/tide.html#fps)
+[![帧率上限与测速](media/snow-fps.webp)](https://langruo404.github.io/EternalSnow/index.html#fps)
 
-[转一转「永雪」](https://langruo404.github.io/EternalSnow/index.html) · [试试完整的展示页面](https://langruo404.github.io/EternalSnow/tide.html#gem)
+[转一转「永雪」](https://langruo404.github.io/EternalSnow/index.html#spin) · [试试完整的展示页面](https://langruo404.github.io/EternalSnow/index.html#gem)
 
 ## 怎样做一颗属于自己的宝石？
 

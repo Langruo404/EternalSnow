@@ -39,7 +39,7 @@ def resource_archive():
                        if p.is_file() and not p.name.startswith('.') and not p.is_symlink())
     files = {f'{SKILL.name}/{name}': SKILL / name for name in members}
     # Only public assets. Avoid nesting the downloads or copying local builds.
-    for name in ('workshop.html', 'index.html', 'snow.js', 'snow.webp', 'LICENSE.txt',
+    for name in ('workshop.html', 'index.html', 'LICENSE.txt',
                  'studio/studio.css', 'studio/engine.js', 'studio/ray.js',
                  'studio/workshop.js', 'studio/template.js', 'studio/export.js'):
         files[name] = DOCS / name
@@ -59,18 +59,20 @@ def pages():
         json.loads((ROOT / 'examples' / (k + '.json')).read_text(encoding='utf-8'))
         for k in ('spring', 'lantern')
     ]
-    # Only the public Tide demo has the README's preset links. Keep its
-    # renderer private to the page and leave exported letters untouched.
+    # Keep old README bookmarks working. Only the seven former gallery
+    # fragments move to Eternal Snow. Tide's letter and #gem stay on Tide.
     tide = (SKILL / 'assets/demo.html').read_text(encoding='utf-8')
-    end = '\n})();\n</script>'
-    if tide.count(end) != 1:
-        raise ValueError('Check the demo script boundary before adding showroom views')
-    views = (ROOT / 'tools/showcase.js').read_text(encoding='utf-8')
+    redirect = """<script>
+if (/^#(paper|surfaces|fill|tweezers|prongs|lights|fps)$/.test(location.hash)) {
+  location.replace('index.html' + location.hash);
+}
+</script>"""
+    tide = tide.replace('<body>', '<body>\n' + redirect, 1)
     gifts = {
         'spring': build(spring),
         'lantern': build(lantern),
         'rose': build(dict(lantern, color=spring['color'])),
-        'tide': tide.replace(end, '\n' + views + end),
+        'tide': tide,
     }
     # Reserve mining rights on our examples, without setting preferences on
     # personal letters created by users in the offline renderer or workshop.

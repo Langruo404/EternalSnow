@@ -2,7 +2,6 @@
 # Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
 # Gem Pages STFJD7Y: decaf watch gore shape tilt coma
 
-import json
 import re
 import zipfile
 from unittest import TestCase
@@ -29,7 +28,6 @@ class TestPages(TestCase):
                 expected.update(re.findall(r'(?:src|href)="([^"#]+)(?:#[^"]*)?"',
                                            (DOCS / page).read_text(encoding='utf-8')))
             expected.discard('data:,')
-            expected.add('snow.webp')
             workshop = [name for name in bundle.namelist() if not name.startswith(SKILL.name + '/')]
             self.assertCountEqual(workshop, expected)
             for name in expected:
@@ -83,17 +81,18 @@ class TestPages(TestCase):
             return data.split('const SHADERS=', 1)[1]
         self.assertTrue(code(saved) == code(studio_engine()), 'Run python3 tools/pages.py')
 
-    def test_showcase_links_only_change_the_public_tide_page(self):
+    def test_showcase_links_open_the_stone_in_the_picture(self):
         readme = links((ROOT / 'README.md').read_text(encoding='utf-8'), 'docs')
-        views = set(re.findall(r'docs/tide\.html#(\w+)', readme)) - {'gem'}
-        self.assertEqual(views, {'paper', 'surfaces', 'fill', 'tweezers', 'prongs', 'lights', 'fps'})
-        script = (ROOT / 'tools/showcase.js').read_text(encoding='utf-8')
-        for view in views:
-            self.assertIn(f"'{view}'", script)
-        for name in EXAMPLES:
-            saved = (DOCS / (name + '.html')).read_text(encoding='utf-8')
-            self.assertEqual(saved.count(script), int(name == 'tide'), name)
-        self.assertFalse(script in (SKILL / 'assets/demo.html').read_text(encoding='utf-8'))
+        self.assertIn('<a href="docs/index.html">', readme)
+        photos = re.findall(r'media/snow-([a-z]+)\.webp\)\]\(docs/([^)]*)\)', readme)
+        self.assertEqual(photos, [
+            ('face', 'index.html'), ('paper', 'index.html#paper'),
+            ('backgrounds', 'index.html#surfaces'), ('fill', 'index.html#fill'),
+            ('tweezers', 'index.html#tweezers'), ('mount', 'index.html#prongs'),
+            ('lights', 'index.html#lights'), ('fps', 'index.html#fps'),
+        ])
+        self.assertEqual(readme.count('docs/tide.html#gem'), 2)
+        self.assertNotIn('location.replace(', (SKILL / 'assets/demo.html').read_text(encoding='utf-8'))
 
     def test_live_examples(self):
         for name, html in pages().items():
@@ -104,9 +103,10 @@ class TestPages(TestCase):
             self.assertTrue(without_buffers(saved) == without_buffers(html),
                             f"{name} is stale, run python3 tools/pages.py")
 
-    def test_turntable(self):
-        data = (DOCS / "snow.js").read_text(encoding="utf-8")
-        frames = json.loads(data.split("=", 1)[1].strip().removesuffix(";"))
-        self.assertEqual(len(frames), 144)
-        self.assertEqual(len(set(frames)), len(frames))
-        self.assertTrue(all(f.startswith("data:image/webp;base64,") for f in frames))
+    def test_engraved_snow_viewer(self):
+        snow = (DOCS / 'index.html').read_text(encoding='utf-8')
+        for marker in ('<h1>永雪</h1>', 'id="stone"', 'id="holders"', 'id="lightPanel"',
+                       'id="measure"', 'createGL(', 'createGPU(', 'innerHit(', 'openView('):
+            self.assertTrue(marker in snow, marker)
+        self.assertFalse('framesWebP' in snow or 'id="letter"' in snow)
+        self.assertEqual(snow.count((ROOT / 'LICENSE').read_text(encoding='utf-8')), 1)
