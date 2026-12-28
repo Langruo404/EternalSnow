@@ -1,0 +1,4 @@
+interface:
+  display_name: "永雪 · Eternal Snow"
+  short_description: "从几款能看见的样式开始，做一颗可转动、能离线收藏的专属宝石"
+  default_prompt: "用 $eternal-snow 陪我做一颗宝石。先给我看看成品和不同的切工。"

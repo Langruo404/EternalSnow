@@ -1,0 +1,3 @@
+# Applies when this site has its own domain. On shared hosts see tools/pages.py.
+User-agent: ClaudeBot
+Disallow: /

@@ -1,0 +1,10 @@
+{
+  "title": "潮汐",
+  "to": "给未来的我",
+  "message": "我们走到海边的时候，天还没亮。\n后来，一整片海都亮了。",
+  "from": "记在第一次独自远行的清晨",
+  "cut": {"shape": "flower", "symmetry": 7, "table": 0.43, "pavilion": 41.8},
+  "color": [0.06, 0.06, 0.06],
+  "light": "eight",
+  "tilt": [-3, -6, 5]
+}

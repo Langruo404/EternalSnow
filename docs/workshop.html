@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="tdm-reservation" content="1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090e15">
+<meta name="referrer" content="no-referrer">
+<title>试切 · Eternal Snow</title>
+<link rel="license" href="LICENSE.txt">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="studio/studio.css">
+<header>
+  <a class="brand" href="index.html" title="回看朗若的永雪">
+    <svg viewBox="-21 -21 42 42" aria-hidden="true">
+      <path d="M0-19 16.45-9.5V9.5L0 19-16.45 9.5V-9.5Z M0-19 9 5H-9Z M0 19 9-5H-9Z M-16.45-9.5 16.45 9.5M-16.45 9.5 16.45-9.5M0-19V19"/>
+    </svg>
+    <span>Eternal <i>Snow</i></span>
+  </a>
+  <button class="send" id="write"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>写信送人</button>
+</header>
+<main>
+  <section class="display" aria-label="旋转宝石">
+    <div class="stage" id="stage" role="group" tabindex="0" aria-label="左右上下拖动或按方向键转动。看光路时，轻点选择位置。">
+      <div id="surface">
+        <canvas id="stone"></canvas>
+        <canvas id="lines" hidden></canvas>
+        <span id="target" hidden></span>
+      </div>
+      <div id="status" role="status">正在点灯…</div>
+      <div id="budget" hidden></div>
+    </div>
+    <div class="dock">
+      <button id="spin"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7Z"/></svg><span>慢转</span></button>
+      <button id="reset"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>回正</button>
+      <button id="wire" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Z M3 7l9 15L21 7 3 17h18Z"/></svg>刻面</button>
+      <button id="floor" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m12 3 10 6-10 5L2 9Zm-10 11 10 6 10-6"/></svg><span>只看桌面</span></button>
+    </div>
+  </section>
+  <section class="panel">
+    <nav><button id="make" aria-pressed="true">试切</button><button id="inspect" aria-pressed="false">看光路</button></nav>
+    <div id="design">
+      <div class="heading"><h1 id="name"></h1><span id="facets"></span></div>
+      <div class="row shapes" id="shapes" role="group" aria-label="切工"></div>
+      <div class="row" id="petals" role="group" aria-label="花形对称阶数"></div>
+      <div class="heading"><h2>颜色</h2><span id="tint"></span></div>
+      <div class="row" id="colors" role="group" aria-label="颜色"></div>
+      <div class="heading"><h2>光源</h2></div>
+      <div class="row" id="lights" role="group" aria-label="灯光"></div>
+      <button class="primary" id="rayLink">选一点，看看光怎么走 <span>↗</span></button>
+    </div>
+    <div id="probe" hidden>
+      <div class="heading"><h1>这一点</h1><button id="find">找条曲折的路 ↝</button></div>
+      <p class="intro">点宝石换位置，拖动能转。下图从侧面看同一块石头。</p>
+      <canvas id="plot" aria-label="宝石侧面与红绿蓝光路"></canvas>
+      <div class="bands" role="group" aria-label="单独查看一个色道">
+        <button data-band="0"><b>红</b><strong>–</strong></button>
+        <button data-band="1"><b>绿</b><strong>–</strong></button>
+        <button data-band="2"><b>蓝</b><strong>–</strong></button>
+      </div>
+      <p id="legend"></p>
+      <button class="primary" id="step">向右挪一个像素 <span>→</span></button>
+      <details><summary>这些数字怎么算的？</summary>
+        从视点往石头里追，按中心采样重算三条光路。每次碰到内壁算一次，能透出的部分离开，剩下的继续反射。光太弱或碰到 64 次就停。图中仅画内部路径，实际画面还会混合周围样本。<br>
+        “一个像素”指 512 × 512 宝石采样网格的一格，不随屏幕缩放改变。
+      </details>
+    </div>
+  </section>
+</main>
+<dialog id="letter">
+  <form id="note">
+    <div class="heading"><h1>附一封信</h1><button type="button" class="close" aria-label="关闭">×</button></div>
+    <label>宝石的名字<input id="title" maxlength="24" placeholder="可以不取名"></label>
+    <label>称呼<input id="to" maxlength="64" placeholder="写给谁"></label>
+    <label>正文<textarea id="message" maxlength="600" rows="4" placeholder="留空就只送宝石"></textarea></label>
+    <label>署名<input id="from" maxlength="64" placeholder="落款"></label>
+    <p>会保留此刻的角度、颜色和灯光。信只写进你下载的文件。</p>
+    <div class="save"><button type="button" id="openGift">先拆开看看</button><button class="primary" type="submit">下载礼物 .html</button></div>
+    <button id="json" type="button">另存配方 .json，交给 AI 接着改</button>
+    <div id="notice" role="status"></div>
+  </form>
+</dialog>
+<dialog id="viewer"><button type="button" class="close">返回试切</button><iframe title="拆开礼物" sandbox="allow-scripts"></iframe></dialog>
+<script src="studio/engine.js"></script>
+<script src="studio/ray.js"></script>
+<script src="studio/workshop.js"></script>
+<script defer src="studio/template.js"></script>
+<script defer src="studio/export.js"></script>
+</html>

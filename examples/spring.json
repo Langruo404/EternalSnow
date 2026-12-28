@@ -1,0 +1,23 @@
+{
+  "title": "等春天",
+  "to": "",
+  "from": "",
+  "message": "下次也一起等春天",
+  "color": [
+    0.08,
+    0.24,
+    0.12
+  ],
+  "cut": {
+    "shape": "flower",
+    "symmetry": 5,
+    "table": 0.55,
+    "pavilion": 42
+  },
+  "light": "studio",
+  "tilt": [
+    0,
+    0,
+    0
+  ]
+}

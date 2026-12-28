@@ -1,0 +1,7 @@
+docs/*.html linguist-generated=true
+docs/index.html linguist-generated=false
+docs/snow.js linguist-generated=true -diff
+docs/workshop.html linguist-generated=false
+docs/studio/engine.js linguist-generated=true -diff
+docs/studio/template.js linguist-generated=true -diff
+docs/personal-gem.zip linguist-generated=true -diff
